@@ -1,0 +1,43 @@
+{
+  "opencv": "5.1.0",
+  "match_count": 65,
+  "training_count": 39,
+  "training_inliers": 38,
+  "fitted": {
+    "accepted": true,
+    "reasons": [],
+    "input_matches": 26,
+    "unique_matches": 26,
+    "inliers": 24,
+    "invalid_projections": 0,
+    "inlier_ratio": 0.9230769230769231,
+    "source_coverage": 0.2769053531851712,
+    "target_coverage": 0.02960830590390569,
+    "forward_p95_px": 55.39169818557198,
+    "backward_p95_px": 109.2628351340739,
+    "projected_source_overlap": 1.0,
+    "target_overlap": 0.10535019787754062,
+    "canvas_area_ratio": 1.0,
+    "reflected": false
+  },
+  "identity_control": {
+    "accepted": false,
+    "reasons": [
+      "too_few_inliers",
+      "low_inlier_ratio"
+    ],
+    "input_matches": 26,
+    "unique_matches": 26,
+    "inliers": 0,
+    "invalid_projections": 0,
+    "inlier_ratio": 0.0,
+    "source_coverage": 0.0,
+    "target_coverage": 0.0,
+    "forward_p95_px": 193.48720965249805,
+    "backward_p95_px": 193.48720965249805,
+    "projected_source_overlap": 1.0,
+    "target_overlap": 0.36749267578125,
+    "canvas_area_ratio": 1.0,
+    "reflected": false
+  }
+}
