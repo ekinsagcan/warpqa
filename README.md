@@ -102,8 +102,33 @@ Metrics that could not be calculated are `null`.
 | 1 | Candidate rejected. Read `reasons` in the JSON report |
 | 2 | Invalid input or file error. Read stderr |
 
-The CLI reads at most 16 MiB and accesses only the input path you pass or stdin.
-It emits its report to stdout and performs no network calls.
+Single-input mode reads at most 16 MiB. Both modes read only the supplied
+input path or stdin, emit reports to stdout, and make no network calls.
+
+### Batch evaluation
+
+Pass `--jsonl` to evaluate a newline-delimited file or stdin. Each nonblank
+line uses the same JSON object as single-input mode. WarpQA emits one report
+per candidate in order, with a 1-based `line_number` back to the original input.
+The 16 MiB limit applies to each input record, excluding the line ending.
+
+```bash
+warpqa --jsonl candidates.jsonl > reports.jsonl
+```
+
+Rejections still produce a report and do not interrupt the batch. Exit code `0`
+means all candidates passed (including an empty batch), `1` means at least one
+was rejected, and `2` means an input or file error interrupted the batch. A
+malformed record is reported on stderr with its line number. Reports already
+written before the error remain available in the output.
+
+For example, DuckDB can summarize completed reports directly:
+
+```sql
+SELECT accepted, count(*) AS candidates
+FROM read_ndjson_auto('reports.jsonl')
+GROUP BY accepted;
+```
 
 ## Interpreting results
 
